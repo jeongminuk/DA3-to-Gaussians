@@ -16,6 +16,8 @@
 
 test PSNR, 30k step, `test_every=8` (Truck 32장, Train 38장 held-out).
 
+🎬 **시연 영상 (1분 56초)**: Statue 장면에서 COLMAP → gsplat과 DA3 → gsplat을 비교합니다. → [assets/videos/statue_demo_colmap_vs_da3.mp4](assets/videos/statue_demo_colmap_vs_da3.mp4)
+
 정답 카메라가 있는 Statue 장면에서는 DA3 입력으로 학습한 3DGS가 COLMAP보다 테스트 PSNR이 1.5–3.2 dB 높았습니다. 포즈는 COLMAP이 더 정확하지만, DA3 초기 포인트가 배경까지 덮기 때문으로 보입니다. → [Statue 결과](#statue-colmap-vs-da3-디코더-방식-vs-da3-ray-방식)
 
 ---
