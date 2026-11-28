@@ -1,5 +1,9 @@
 # DA3-to-Gaussians
 
+<a href="assets/videos/statue_demo_colmap_vs_da3.mp4"><img src="assets/demo_statue.gif" alt="DA3-to-Gaussians 시연 영상 하이라이트" width="100%"></a>
+
+<p align="center">▶ <a href="assets/videos/statue_demo_colmap_vs_da3.mp4"><b>전체 시연 영상 보기 (1분 56초)</b></a> · Statue 장면에서 COLMAP → gsplat과 DA3 → gsplat 비교</p>
+
 **COLMAP 없이 3D Gaussian Splatting 학습하기: Depth Anything 3 + gsplat**
 
 3DGS 학습에는 보통 COLMAP SfM이 만든 카메라 파라미터(K, R|t)와 초기 sparse point가 필요합니다. 이 프로젝트는 그 전처리를 3D foundation model인 [Depth Anything 3 (DA3)](https://github.com/ByteDance-Seed/Depth-Anything-3)의 feed-forward 추론 한 번으로 대체하고, 그 출력을 COLMAP 바이너리 포맷으로 변환해 [gsplat](https://github.com/nerfstudio-project/gsplat)에 그대로 넣는 파이프라인을 실험한 기록입니다. gsplat 코드는 수정하지 않았습니다.
@@ -15,8 +19,6 @@
 | Train (Tanks&Temples) | 301 | 21.94 dB | **18.30 dB** | −3.64 dB |
 
 test PSNR, 30k step, `test_every=8` (Truck 32장, Train 38장 held-out).
-
-🎬 **시연 영상 (1분 56초)**: Statue 장면에서 COLMAP → gsplat과 DA3 → gsplat을 비교합니다. → [assets/videos/statue_demo_colmap_vs_da3.mp4](assets/videos/statue_demo_colmap_vs_da3.mp4)
 
 정답 카메라가 있는 Statue 장면에서는 DA3 입력으로 학습한 3DGS가 COLMAP보다 테스트 PSNR이 1.5–3.2 dB 높았습니다. 포즈는 COLMAP이 더 정확하지만, DA3 초기 포인트가 배경까지 덮기 때문으로 보입니다. → [Statue 결과](#statue-colmap-vs-da3-디코더-방식-vs-da3-ray-방식)
 
